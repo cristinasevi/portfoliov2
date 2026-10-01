@@ -50,6 +50,8 @@ export default function Navbar() {
             >
                 projects
             </Link>
+            
+            <span className="separator"></span>
 
             <button
                 id="theme-toggle"

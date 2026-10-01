@@ -102,7 +102,7 @@ body {
     border: none;
     background: none;
     padding: 0;
-    margin-left: 4px;
+    margin-left: -10px;
     color: var(--foreground);
     font-family: inherit;
     font-weight: 400;
@@ -115,6 +115,14 @@ body {
 
 .navbar button:hover {
     opacity: 0.6;
+}
+
+.navbar .separator {
+    width: 1px;
+    height: 14px;
+    background: currentColor;
+    opacity: 0.2;
+    border-radius: 999px;
 }
 
 /* About */
