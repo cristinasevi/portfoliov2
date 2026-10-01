@@ -1,26 +1,255 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+    --background: #fff;
+    --foreground: #2e2e2e;
+    --navbar-background: rgba(229, 229, 234, 0.7);
+    --navbar-border: rgba(255, 255, 255, 0.5);
+    --navbar-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+    :root {
+        --background: #141416;
+        --foreground: #f5f5f7;
+        --navbar-background: rgba(44, 44, 46, 0.7);
+        --navbar-border: rgba(255, 255, 255, 0.12);
+        --navbar-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+    }
+}
+
+html[data-theme="light"] {
+    --background: #fff;
+    --foreground: #2e2e2e;
+    --navbar-background: rgba(229, 229, 234, 0.7);
+    --navbar-border: rgba(255, 255, 255, 0.5);
+    --navbar-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+html[data-theme="dark"] {
+    --background: #141416;
+    --foreground: #f5f5f7;
+    --navbar-background: rgba(44, 44, 46, 0.7);
+    --navbar-border: rgba(255, 255, 255, 0.12);
+    --navbar-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+}
+
+@theme inline {
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+    background: var(--background);
+    color: var(--foreground);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-weight: 400;
+
+    transition:
+        background-color 0.3s ease,
+        color 0.3s ease;
+}
+
+/* Navbar */
+.navbar {
+    position: sticky;
+    top: 24px;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    width: fit-content;
+    margin: 24px auto 0;
+    padding: 10px 16px;
+
+    background: var(--navbar-background);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+
+    border: 1px solid var(--navbar-border);
+    border-radius: 18px;
+    box-shadow: var(--navbar-shadow);
+
+    transition:
+        background-color 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.navbar a,
+.navbar button {
+    font-size: 15px;
+    line-height: 18px;
+}
+
+.navbar a {
+    color: var(--foreground);
+    text-decoration: none;
+    font-weight: 400;
+    transition: color 0.3s ease;
+}
+
+.navbar a.active {
+    font-weight: 600;
+}
+
+.navbar a:hover {
+    text-decoration: underline;
+}
+
+.navbar button {
+    border: none;
+    background: none;
+    padding: 0;
+    margin-left: 4px;
+    color: var(--foreground);
+    font-family: inherit;
+    font-weight: 400;
+    cursor: pointer;
+
+    transition:
+        color 0.3s ease,
+        opacity 0.3s ease;
+}
+
+.navbar button:hover {
+    opacity: 0.6;
+}
+
+/* About */
+main {
+    max-width: 640px;
+    margin: 60px auto;
+    padding: 0 20px;
+}
+
+.avatar {
+    display: block;
+    width: 200px;
+    height: 200px;
+    border-radius: 8%;
+    object-fit: cover;
+    object-position: center 100%;
+}
+
+.about h1 {
+    margin: 25px 0 20px;
+    font-size: 2em;
+    line-height: normal;
+    font-weight: 600;
+}
+
+.about p {
+    margin: 1em 0;
+    line-height: normal;
+    font-weight: 400;
+}
+
+.about .intro {
+    display: flex;
+    justify-content: space-between;
+}
+
+.about .message {
+    margin: 4px 0;
+}
+
+.interactive-word {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.word {
+    display: inline-block;
+    margin-right: 0.25em;
+    opacity: 0;
+    transform: translateY(4px);
+    animation: word-reveal 0.4s ease forwards;
+}
+
+@keyframes word-reveal {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.messages {
+    display: flex;
+    flex-direction: column;
+}
+
+.message {
+    display: inline-block;
+    position: relative;
+    max-width: 75%;
+    padding: 10px 14px;
+    margin: 4px 0;
+    border-radius: 18px;
+    font-size: 15px;
+    line-height: 1.4;
+    word-wrap: break-word;
+    opacity: 0;
+    transform: translateY(8px);
+    animation: message-in 0.5s ease forwards;
+}
+
+.message1 {
+    background-color: #007aff;
+    color: #fff;
+    align-self: flex-end;
+    border-bottom-right-radius: 4px;
+    animation-delay: 0.2s;
+}
+
+.message2 {
+    background-color: #e5e5ea;
+    color: #000;
+    align-self: flex-start;
+    border-bottom-left-radius: 4px;
+    transition:
+        background-color 0.3s ease,
+        color 0.3s ease;
+    animation-delay: 0.5s;
+}
+
+html[data-theme="dark"] .message2 {
+    background-color: #2c2c2e;
+    color: #fff;
+}
+
+.message a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.message a:hover {
+    text-decoration: underline;
+}
+
+@keyframes message-in {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.email-short {
+    display: none;
+}
+
+@media (max-width: 600px) {
+    main {
+        margin-top: 40px;
+        margin-bottom: 20px;
+    }
+
+    .email-full {
+        display: none;
+    }
+
+    .email-short {
+        display: inline;
+    }
 }
