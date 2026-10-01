@@ -86,7 +86,7 @@ export default function About() {
 
                 <div className="about-interactive">
                     <p>
-                        I'm interested in{" "}
+                        i'm interested in{" "}
                         <span className="interactive-word">ui/ux</span>{" "}
                         <span id="interactive-text">
                             and the relationship between design and development.
@@ -95,10 +95,8 @@ export default function About() {
                 </div>
 
                 <p>
-                    I enjoy turning complex ideas into clear, intuitive
-                    experiences and paying attention to the small details.
-                    I like figuring things out, experimenting with ideas,
-                    and finding simple ways to make something work better.
+                    i enjoy turning complex ideas into clear, intuitive experiences, 
+                    paying attention to the small details.
                 </p>
 
                 <div className="messages">
