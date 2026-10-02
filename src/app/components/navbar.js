@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 
-export default function Navbar() {
+export default function Navbar({ sticky = true }) {
     const pathname = usePathname();
     const [theme, setTheme] = useState(null);
 
@@ -36,7 +36,7 @@ export default function Navbar() {
     };
 
     return (
-        <nav className="navbar">
+        <nav className={`navbar ${sticky ? "" : "navbar-static"}`}>
             <Link
                 href="/"
                 className={pathname === "/" ? "active" : ""}

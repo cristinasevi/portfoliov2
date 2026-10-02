@@ -4,7 +4,7 @@ import Navbar from "../components/navbar";
 const projects = [
     {
         name: "GreenStep",
-        slug: "",
+        slug: "greenstep",
         image: "/projects/greenstep.png",
     },
     {
