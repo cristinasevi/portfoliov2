@@ -1,12 +1,9 @@
 import Navbar from "../../components/navbar";
 
 export default function GreenStep() {
-
     return (
-
         <>
-
-            <Navbar sticky={false} />
+            <Navbar />
 
             <main className="project-page">
                 <header className="project-header">
@@ -101,7 +98,7 @@ export default function GreenStep() {
                         </div>
                     </article>
 
-                    <div className="project-gallery">
+                    <div className="project-gallery with-border">
                         <img
                             src="/projects/greenstep_screens.png"
                             alt="GreenStep interface"

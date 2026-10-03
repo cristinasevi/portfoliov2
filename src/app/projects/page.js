@@ -8,10 +8,15 @@ const projects = [
         image: "/projects/greenstep.png",
     },
     {
-        name: "Offgrid",
-        slug: "",
-        image: "/projects/offgrid.png",
+        name: "Siged",
+        slug: "siged",
+        image: "/projects/siged.png",
     },
+    // {
+    //     name: "Offgrid",
+    //     slug: "",
+    //     image: "/projects/offgrid.png",
+    // },
 ];
 
 export default function Projects() {

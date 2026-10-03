@@ -337,7 +337,7 @@ html[data-theme="dark"] .message2 {
     }
 }
 
-/* GreenStep */
+/* Case studies */
 .project-header {
     margin-bottom: 40px;
 }
@@ -412,6 +412,14 @@ html[data-theme="dark"] .message2 {
     width: 100%;
     height: auto;
     border-radius: 14px;
+}
+
+.with-border img {
+    border: 1px solid #e5e5e5;
+}
+
+html[data-theme="dark"] .with-border img {
+    border-color: transparent; /* #3a3a3c */
 }
 
 /* Mobile */
