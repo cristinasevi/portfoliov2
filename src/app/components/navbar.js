@@ -3,28 +3,23 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
+import { House, Moon, Sun } from "lucide-react";
 
-export default function Navbar({ sticky = true }) {
+export default function Navbar() {
     const pathname = usePathname();
     const [theme, setTheme] = useState(null);
 
     useEffect(() => {
         const savedTheme = localStorage.getItem("theme");
 
-        if (savedTheme) {
-            document.documentElement.dataset.theme = savedTheme;
-            setTheme(savedTheme);
-            return;
-        }
+        const currentTheme =
+            savedTheme ||
+            (window.matchMedia("(prefers-color-scheme: dark)").matches
+                ? "dark"
+                : "light");
 
-        const systemTheme = window.matchMedia(
-            "(prefers-color-scheme: dark)"
-        ).matches
-            ? "dark"
-            : "light";
-
-        document.documentElement.dataset.theme = systemTheme;
-        setTheme(systemTheme);
+        document.documentElement.dataset.theme = currentTheme;
+        setTheme(currentTheme);
     }, []);
 
     const toggleTheme = () => {
@@ -36,12 +31,14 @@ export default function Navbar({ sticky = true }) {
     };
 
     return (
-        <nav className={`navbar ${sticky ? "" : "navbar-static"}`}>
+        <nav className="navbar">
             <Link
                 href="/"
-                className={pathname === "/" ? "active" : ""}
+                className="navbar-home"
+                aria-label="Home"
+                title="Home"
             >
-                about
+                <House size={18} strokeWidth={1.8} />
             </Link>
 
             <Link
@@ -50,19 +47,27 @@ export default function Navbar({ sticky = true }) {
             >
                 projects
             </Link>
-            
-            <span className="separator"></span>
+
+            <span className="separator" />
 
             <button
-                id="theme-toggle"
                 onClick={toggleTheme}
                 aria-label={
                     theme === "dark"
                         ? "Switch to light mode"
                         : "Switch to dark mode"
                 }
+                title={
+                    theme === "dark"
+                        ? "Switch to light mode"
+                        : "Switch to dark mode"
+                }
             >
-                {theme === "dark" ? "☀️" : "🌙"}
+                {theme === "dark" ? (
+                    <Sun size={17} strokeWidth={1.8} />
+                ) : (
+                    <Moon size={17} strokeWidth={1.8} />
+                )}
             </button>
         </nav>
     );

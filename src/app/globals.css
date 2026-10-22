@@ -129,6 +129,22 @@ body {
     border-radius: 999px;
 }
 
+.navbar .navbar-home {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.navbar button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.navbar svg {
+    flex-shrink: 0;
+}
+
 /* About */
 main {
     max-width: 640px;

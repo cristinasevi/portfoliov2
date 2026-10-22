@@ -98,7 +98,7 @@ export default function GreenStep() {
                         </div>
                     </article>
 
-                    <div className="project-gallery with-border">
+                    <div className="project-gallery">
                         <img
                             src="/projects/greenstep_screens.png"
                             alt="GreenStep interface"
