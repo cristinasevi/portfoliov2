@@ -9,7 +9,7 @@ export default function About() {
         const interactiveText = document.querySelector("#interactive-text");
 
         const defaultText =
-            "and the relationship between design and development.";
+            "and how design and development come together.";
 
         const hoverText =
             "and how people interact with digital interfaces.";
@@ -80,7 +80,7 @@ export default function About() {
                 <h1>Cris</h1>
 
                 <p className="intro">
-                    <span>20. front-end dev.</span>
+                    <span>20. full-stack dev.</span>
                     <span>based in zgz, spain</span>
                 </p>
 
@@ -89,15 +89,39 @@ export default function About() {
                         i'm interested in{" "}
                         <span className="interactive-word">ui/ux</span>{" "}
                         <span id="interactive-text">
-                            and the relationship between design and development.
+                            and how design and development come together.
                         </span>
                     </p>
                 </div>
 
                 <p>
-                    i enjoy turning complex ideas into clear, intuitive experiences, 
-                    paying attention to the small details.
+                    i enjoy building web applications, from designing intuitive
+                    interfaces to developing the systems behind them. currently,
+                    i work on web-based SCADA applications for energy systems,
+                    integrating industrial data for real-time monitoring and management.
                 </p>
+
+                <section className="experience">
+                    <p className="experience-title">experience</p>
+
+                    <div className="experience-list">
+                        <div className="experience-item">
+                            <div className="experience-info">
+                                <span className="experience-company">Chemik</span>
+                                <span className="experience-role">Full Stack Developer</span>
+                            </div>
+                            <span className="experience-date">2026 – present</span>
+                        </div>
+
+                        <div className="experience-item">
+                            <div className="experience-info">
+                                <span className="experience-company">AWS</span>
+                                <span className="experience-role">Data Center Technician</span>
+                            </div>
+                            <span className="experience-date">2025</span>
+                        </div>
+                    </div>
+                </section>
 
                 <div className="messages">
                     <p className="message message1">
