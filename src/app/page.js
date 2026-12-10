@@ -8,11 +8,8 @@ export default function About() {
         const interactiveWord = document.querySelector(".interactive-word");
         const interactiveText = document.querySelector("#interactive-text");
 
-        const defaultText =
-            "and how design and development come together.";
-
-        const hoverText =
-            "and how people interact with digital interfaces.";
+        const defaultText = ".";
+        const hoverText = "where every detail has a purpose.";
 
         let isAlternative = false;
 
@@ -86,19 +83,18 @@ export default function About() {
 
                 <div className="about-interactive">
                     <p>
-                        i'm interested in{" "}
-                        <span className="interactive-word">ui/ux</span>{" "}
-                        <span id="interactive-text">
-                            and how design and development come together.
-                        </span>
+                        i'm interested in creating{" "}
+                        <span className="interactive-word">digital experiences</span>{" "}
+                        <span id="interactive-text">.</span>
                     </p>
                 </div>
 
                 <p>
-                    i enjoy building web applications, from designing intuitive
-                    interfaces to developing the systems behind them. currently,
-                    i work on web-based SCADA applications for energy systems,
-                    integrating industrial data for real-time monitoring and management.
+                    i enjoy working across design and development, creating 
+                    intuitive interfaces while developing the systems behind them. 
+                    currently, i develop web-based SCADA applications for energy 
+                    systems, turning industrial data into tools for real-time 
+                    monitoring and management.
                 </p>
 
                 <section className="experience">

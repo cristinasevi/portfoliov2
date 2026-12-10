@@ -186,6 +186,10 @@ main {
     justify-content: space-between;
 }
 
+.about .intro span:last-child {
+    color: #888;
+}
+
 .about .message {
     margin: 4px 0;
 }
